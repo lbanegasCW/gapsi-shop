@@ -1,0 +1,17 @@
+type Proveedor {
+  id: ID
+  nombre: String
+  razonSocial: String
+  direccion: String
+}
+
+type ProveedorPage {
+  content: [Proveedor!]!
+  page: Int!
+  size: Int!
+  totalElements: Int!
+}
+
+type Query {
+  proveedores(page: Int = 0, size: Int = 10): ProveedorPage!
+}

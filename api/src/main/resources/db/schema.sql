@@ -1,0 +1,11 @@
+DROP TABLE IF EXISTS proveedores;
+
+CREATE TABLE proveedores (
+   id BIGINT AUTO_INCREMENT PRIMARY KEY,
+   nombre VARCHAR(80) NOT NULL UNIQUE,
+   razon_social VARCHAR(50),
+   direccion VARCHAR(150),
+   creation_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP()
+);
+
+
