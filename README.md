@@ -27,20 +27,24 @@ Proyecto dividido en dos módulos: **backend (Spring Boot)** y **frontend (React
 
 ## Arquitectura General
 
-backend/
-├── controller/
-├── service/
-├── dao/
-├── builder/
-├── model/
-└── config/
+```
+api/
+  controller/
+  service/
+  dao/
+  builder/
+  model/
+  config/
+```
 
-frontend/
-├── pages/
-├── components/
-├── routes/
-├── services/
-└── layout/
+```
+client/
+  pages/
+  components/
+  routes/
+  services/
+  layout/
+```
 
 ---
 
@@ -54,16 +58,45 @@ frontend/
 
 ---
 
-# Backend
+## Ejecución del backend
 
-## Ejecutar backend
+Tenés dos formas de levantar el backend: desde IntelliJ o desde la consola.
 
-Abrir projecto con IntelliJ o bien ejecutar mediante: 
+### 1. Abrir el proyecto con IntelliJ IDEA
 
+1. Abrí **IntelliJ IDEA**.
+2. Andá a **File > Open...**.
+3. Seleccioná la carpeta `api/` del proyecto.
+4. IntelliJ va a detectar automáticamente el proyecto **Maven** y va a descargar las dependencias.
+5. Una vez indexado, buscá la clase principal (por ejemplo `Application` o similar) y ejecutala con el botón **Run**.
+
+La aplicación va a quedar corriendo en `http://localhost:8080`.
+
+---
+
+### 2. Ejecutar mediante consola (Maven)
+
+Asegurate de tener instalado:
+
+- **Java** (JDK 17 o la versión que use el proyecto).
+- **Maven** configurado en el `PATH`.
+
+Luego, desde una terminal:
+
+```bash
+# Desde la raíz del repositorio
+cd api
+```
+
+# Limpiar el proyecto y levantar el servidor Spring Boot
+```
 mvn clean spring-boot:run
+```
 
-Disponible en:
+Una vez levantado, el backend queda disponible en:
+```
 http://localhost:8080
+```
 
 ---
 
@@ -84,22 +117,27 @@ Retorna la versión de la aplicación.
 ### POST /graphql
 Consulta con paginación para scroll infinito.
 
-Query:
-
-query Lista($page: Int, $size: Int) {
-proveedores(page: $page, size: $size) {
-totalElements
-content {
-id
-nombre
-razonSocial
-direccion
+### Query
+```graphql
+{
+  "query": 
+    "query Lista($page: Int, $size: Int) {
+      proveedores(page: $page, size: $size) {
+        totalElements
+        content {
+          id
+          nombre
+          razonSocial
+          direccion
+        }
+      }
+  }",
+  "variables": {
+    "page": 0,
+    "size": 10
+  }
 }
-}
-}
-
-Variables:
-{ "page": 0, "size": 10 }
+```
 
 ---
 
@@ -107,11 +145,13 @@ Variables:
 
 Ejemplo:
 
+```json
 {
-"nombre": "Juan Perez",
-"razonSocial": "Tech Solutions",
-"direccion": "Córdoba"
+  "nombre": "Juan Perez",
+  "razonSocial": "Tech Solutions",
+  "direccion": "Córdoba"
 }
+```
 
 ---
 
@@ -120,20 +160,42 @@ Elimina proveedor por id.
 
 ---
 
-# Frontend
+## Ejecución del frontend
 
-## Instalación
+El frontend está dentro de la carpeta `client/` y se puede levantar con cualquier gestor de paquetes (npm, yarn o pnpm). A continuación se muestra el flujo con **npm**.
 
-npm install
+### 1. Abrir el proyecto con tu editor
+
+Podés usar **VS Code**, IntelliJ, WebStorm o cualquier editor de tu preferencia:
+
+1. Abrí tu editor.
+2. Seleccioná la carpeta `client/`.
+3. Esperá a que se instalen o se indexen las dependencias (según tu editor).
 
 ---
 
-## Ejecutar frontend
+### 2. Ejecutar desde la consola
 
+Asegurate de tener instalado:
+
+- **Node.js** (versión recomendada según tu proyecto, idealmente >= 18).
+- **npm**.
+
+Desde la raíz del repositorio:
+
+```bash
+cd client
+```
+
+# Instalar dependencias
+```
+npm install
+```
+
+# Levantar la aplicación
+```
 npm start
-
-Disponible:
-http://localhost:3000
+```
 
 ---
 
